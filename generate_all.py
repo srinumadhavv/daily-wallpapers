@@ -36,7 +36,7 @@ def generate_hearts(day_of_year, total_days=365, filename="hearts.png"):
     draw = ImageDraw.Draw(img)
 
     cols, rows = 15, 25
-    margin_x, margin_top, margin_bottom = 75, 550, 900
+    margin_x, margin_top, margin_bottom = 75, 750, 700
     spacing_x = (WIDTH - 2 * margin_x) / (cols - 1)
     spacing_y = (HEIGHT - margin_top - margin_bottom) / (rows - 1)
 
@@ -56,11 +56,12 @@ def generate_hearts(day_of_year, total_days=365, filename="hearts.png"):
             b = int(100 + 50 * progress)
             draw_heart(draw, x, y, 28, (r, g, b))
         elif i == day_of_year - 1:
+            # Current day - glowing yellow heart
             for glow_size in range(45, 28, -3):
                 alpha = int(60 * (1 - (glow_size - 28) / 17))
-                draw_heart(draw, x, y, glow_size, (alpha, alpha // 3, alpha // 2))
-            draw_heart(draw, x, y, 28, (255, 100, 150))
-            draw_heart(draw, x, y, 16, (255, 200, 220))
+                draw_heart(draw, x, y, glow_size, (alpha, alpha // 2, 0))
+            draw_heart(draw, x, y, 28, (255, 220, 0))
+            draw_heart(draw, x, y, 16, (255, 255, 150))
         else:
             draw.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(45, 45, 45))
 
@@ -69,9 +70,9 @@ def generate_hearts(day_of_year, total_days=365, filename="hearts.png"):
     font_small = get_font(28)
     text = str(days_remaining)
     bbox = draw.textbbox((0, 0), text, font=font)
-    draw.text(((WIDTH - bbox[2]) // 2, HEIGHT - 550), text, fill=(255, 120, 160), font=font)
+    draw.text(((WIDTH - bbox[2]) // 2, HEIGHT - 580), text, fill=(255, 120, 160), font=font)
     label_bbox = draw.textbbox((0, 0), "days remaining", font=font_small)
-    draw.text(((WIDTH - label_bbox[2]) // 2, HEIGHT - 450), "days remaining", fill=(80, 40, 50), font=font_small)
+    draw.text(((WIDTH - label_bbox[2]) // 2, HEIGHT - 480), "days remaining", fill=(80, 40, 50), font=font_small)
 
     img.save(filename, 'PNG')
 
@@ -207,7 +208,7 @@ def generate_pacman(day_of_year, total_days=365, filename="pacman.png"):
     draw = ImageDraw.Draw(img)
 
     cols, rows = 15, 25
-    margin_x, margin_top, margin_bottom = 75, 550, 900
+    margin_x, margin_top, margin_bottom = 75, 750, 700
     spacing_x = (WIDTH - 2 * margin_x) / (cols - 1)
     spacing_y = (HEIGHT - margin_top - margin_bottom) / (rows - 1)
 
@@ -277,9 +278,9 @@ def generate_pacman(day_of_year, total_days=365, filename="pacman.png"):
     font_small = get_font(28)
     text = str(days_remaining)
     bbox = draw.textbbox((0, 0), text, font=font)
-    draw.text(((WIDTH - bbox[2]) // 2, HEIGHT - 550), text, fill=(255, 220, 0), font=font)
+    draw.text(((WIDTH - bbox[2]) // 2, HEIGHT - 580), text, fill=(255, 220, 0), font=font)
     label_bbox = draw.textbbox((0, 0), "days remaining", font=font_small)
-    draw.text(((WIDTH - label_bbox[2]) // 2, HEIGHT - 450), "days remaining", fill=(80, 70, 30), font=font_small)
+    draw.text(((WIDTH - label_bbox[2]) // 2, HEIGHT - 480), "days remaining", fill=(80, 70, 30), font=font_small)
 
     img.save(filename, 'PNG')
 
